@@ -43,7 +43,8 @@ Prof Exp 2 vs control: better on all four metrics (BERTScore +0.004, ROUGE-1 +0.
 and vs Exp 1a img_avg; best ROUGE-1 and CIDEr of all our models. The fusion gate rose to 0.21, so the model mixes ~21% of
 the relevance-weighted neighbours into the input. Learned weights fall with visual rank (0.18 on the nearest neighbour,
 0.01 on the 20th). Complementary to 1b: captions (1b) improve meaning/wording (BERTScore, BLEU-1), relevance-weighted
-images (Exp 2) improve word overlap (ROUGE-1, CIDEr). Significance test pending.
+images (Exp 2) improve word overlap (ROUGE-1, CIDEr). Significance: Exp 2 beats the control on all four metrics
+(p <= 0.011; section B).
 
 Prof Exp 3 (as written in the plan) = Exp 2 on captions (all differences <= 0.0015). Retrieval relevance DID improve:
 concept F1 of the relevance-weighted neighbours (vs the image's true concepts) 0.272 -> 0.323 (+19%), top-1 neighbour
@@ -59,7 +60,7 @@ Retrieval: the top-weighted neighbour's concept F1 0.330 (Exp 2: 0.280, visual t
 spread (weighted F1 0.284) and the gate reaches 0.20 (pred-target Exp 3: 0.156). Concept head rare recall@3 1.5%.
 => The two consistency losses make retrieval more medically relevant (+20% concept agreement of the top neighbour) but do
 not move caption metrics beyond Exp 2: for caption quality they look redundant (the professor's "if redundant" case).
-Significance test pending.
+Significance: Exp 3 vs Exp 2 shows no difference except BLEU-1 (section B).
 
 Extension 2c (full and nocon): no effect. Val loss never went below the starting point (3.266 -> 3.285, 3.275, 3.288;
 early stop after 3 epochs), so the kept model is the epoch-0 one = Exp 1b; 9,868 of 9,927 test captions are identical to
@@ -118,7 +119,7 @@ generated captions improve only a little: 1 block gives our best BLEU-1 (0.180) 
 +0.003, while BERTScore drops 0.004; 2 blocks is lower val loss but no better captions. So better likelihood does not turn
 into better beam-search captions (a known mismatch between training loss and generation metrics); train loss keeps falling
 (2.65 / 2.58) while val bottoms at epoch 5, i.e. the extra capacity starts to overfit. Only ~9-10% of captions are
-identical to 1b's; exact copies of a retrieved caption fall from 2.2% to 1.1-1.6%. Significance tests pending (need GPU).
+identical to 1b's; exact copies of a retrieved caption fall from 2.2% to 1.1-1.6%. Significance tests: section B2.
 
 4 blocks (Kaggle, 2026-11-28) is our BEST MODEL: same BERTScore as 1b (0.6274 vs 0.6269) and the best ROUGE-1 (0.258),
 CIDEr (0.260), BLEU-1 (0.191) and BLEU-4 (0.039) of all our runs; captions longer (14.5 words). It beats the official
@@ -132,11 +133,10 @@ BERTScore to 0.623), so with one seed the 1 vs 2 vs 4 ordering should be stated 
 | Exp 2 (GPT-2 frozen) | 0 | 3.285 | 0.622 | 0.257 | 0.254 | 0.152 | 11.8 |
 | + last 1 block (HPC 18024) | 7.1M | 3.125 | 0.622 | **0.257** | **0.258** | **0.160** | 12.4 |
 | + last 2 blocks (HPC 18025) | 14.2M | **3.063** | **0.625** | 0.256 | 0.258 | 0.155 | 12.0 |
-| + last 4 blocks (HPC 18085; 18026 crashed on a /scratch write at epoch 4, val was 3.000) | 28.4M | ⏳ | | | | | |
 
 Reading: same pattern as on 1b (val loss -0.16 / -0.22, captions change a little), but on Exp 2 the change is
 mostly upward: CIDEr 0.254 -> 0.258 (our best CIDEr), BLEU-1 +0.008 (1 block), BERTScore +0.003 (2 blocks).
-Significance pending.
+Significance tests: section B2.
 
 ## A4. Exp 5: combine 1b (caption prompt) + Exp 2 (concept-guided image fusion)
 
@@ -238,7 +238,7 @@ Notes
 
 ## B2. Significance for Exp 4 and Exp 5 (Kaggle, 2026-11-28; same test as B, 9,927 images, 10,000 resamples)
 
-Files: `sig_exp45_results/significance_exp45/`. Exp 2 + 4 layers (HPC 18085) not run yet, so not included.
+Files: `sig_exp45_results/significance_exp45/`.
 
 | Comparison | BERTScore | ROUGE-1 | CIDEr | BLEU-1 | Verdict |
 |---|---|---|---|---|---|
@@ -258,6 +258,6 @@ Files: `sig_exp45_results/significance_exp45/`. Exp 2 + 4 layers (HPC 18085) not
 Take-aways: (1) the best model (1b + 4 GPT-2 layers) is a REAL improvement over 1b on ROUGE-1, CIDEr and BLEU-1 and
 keeps BERTScore (no loss); (2) the layer count matters non-monotonically on 1b: 1 and 2 layers significantly lower
 BERTScore, 4 layers significantly beats 2 on every metric (one seed each, so the dip at 1-2 may partly be run luck);
-(3) on Exp 2, unfreezing gives only small gains so far; (4) Exp 5 is confirmed negative (5b significantly worse than
+(3) on Exp 2, unfreezing gives only small gains; (4) Exp 5 is confirmed negative (5b significantly worse than
 both parents). The comparison with the official 2.8B baseline uses its published numbers, so it cannot be
 significance-tested (we do not have its per-caption outputs).

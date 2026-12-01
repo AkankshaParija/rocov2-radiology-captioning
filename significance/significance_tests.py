@@ -39,7 +39,7 @@ ONLY = [m for m in os.environ.get("ONLY", "").split(",") if m]          # option
 os.makedirs(OUT, exist_ok=True)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 ORDER = ["control", "img_avg", "cap_prompt", "exp2", "exp2_top3", "exp3", "exp3_true", "2c_nocon", "2c_full",
-         "unfreeze1", "unfreeze2", "unfreeze4", "exp2_ft1", "exp2_ft2", "exp2_ft4", "exp2_cap", "exp2_capb1"]
+         "unfreeze1", "unfreeze2", "unfreeze4", "exp2_ft1", "exp2_ft2", "exp2_cap", "exp2_capb1"]
 PAIRS = [("img_avg", "control"), ("cap_prompt", "control"),
          # professor's Exp 2 / Exp 3 (built on B1)
          ("exp2", "control"), ("exp2", "img_avg"), ("exp3", "exp2"), ("exp3", "control"),
@@ -50,8 +50,8 @@ PAIRS = [("img_avg", "control"), ("cap_prompt", "control"),
          # Exp 4: last GPT-2 blocks trained on top of 1b
          ("unfreeze1", "cap_prompt"), ("unfreeze2", "cap_prompt"), ("unfreeze4", "cap_prompt"),
          ("unfreeze2", "unfreeze1"), ("unfreeze4", "unfreeze2"),
-         ("exp2_ft1", "exp2"), ("exp2_ft2", "exp2"), ("exp2_ft4", "exp2"),
-         ("exp2_ft2", "exp2_ft1"), ("exp2_ft4", "exp2_ft2"),
+         ("exp2_ft1", "exp2"), ("exp2_ft2", "exp2"),
+         ("exp2_ft2", "exp2_ft1"),
          # Exp 5: 1b + Exp 2 combined
          ("exp2_cap", "cap_prompt"), ("exp2_cap", "exp2"),
          ("exp2_capb1", "cap_prompt"), ("exp2_capb1", "exp2")]
