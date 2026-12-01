@@ -1,0 +1,11 @@
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.zip
+*.tgz
+*.mp4
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/

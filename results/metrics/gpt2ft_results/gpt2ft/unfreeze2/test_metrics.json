@@ -1,0 +1,19 @@
+{
+  "ROUGE1_F": 0.24871001885833763,
+  "ROUGE_L_F": 0.21511503007093058,
+  "BLEU1": 0.1603889216869614,
+  "BLEU4": 0.03241069818238398,
+  "CIDEr": 0.24782999239660797,
+  "BERTScore_F1": 0.6232248544692993,
+  "avg_words_generated": 12.743024075752997,
+  "n": 9927,
+  "unfreeze_layers": 2,
+  "trainable_gpt2_params": 14177280,
+  "lr_mapper": 2e-05,
+  "lr_gpt": 1e-05,
+  "best_val_loss": 3.0645639812097083,
+  "start_val_loss": 3.265947114935333,
+  "extra_epochs_run": 8,
+  "best_extra_epoch": 5,
+  "total_epochs_incl_B1_and_1b": 23
+}

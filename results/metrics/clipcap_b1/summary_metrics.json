@@ -1,0 +1,36 @@
+{
+  "clip_vitb32": {
+    "BLEU1": 0.14307596020150704,
+    "BLEU2": 0.08288185522247656,
+    "BLEU3": 0.04505392518138869,
+    "BLEU4": 0.02409438474509343,
+    "ROUGE_L": 0.1909703567598376,
+    "CIDEr": 0.17602963797187438,
+    "BERTScore_F1": 0.8664928078651428,
+    "encoder": "clip_vitb32",
+    "mapper": "transformer",
+    "prefix_len": 10,
+    "epochs": 10,
+    "best_val_loss": 3.41160275708878,
+    "n_test": 9927,
+    "avg_generated_words": 12.815755011584567,
+    "avg_reference_words": 22.043215472952554
+  },
+  "biomedclip": {
+    "BLEU1": 0.14487858085611993,
+    "BLEU2": 0.08722967850903707,
+    "BLEU3": 0.050137225692038934,
+    "BLEU4": 0.02832520223746732,
+    "ROUGE_L": 0.21126136180254484,
+    "CIDEr": 0.23559621578392115,
+    "BERTScore_F1": 0.8712745904922485,
+    "encoder": "biomedclip",
+    "mapper": "transformer",
+    "prefix_len": 10,
+    "epochs": 10,
+    "best_val_loss": 3.3231801952029274,
+    "n_test": 9927,
+    "avg_generated_words": 11.769215271481817,
+    "avg_reference_words": 22.043215472952554
+  }
+}

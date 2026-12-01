@@ -1,0 +1,17 @@
+{
+  "BLEU1": 0.14487858085611993,
+  "BLEU2": 0.08722967850903707,
+  "BLEU3": 0.050137225692038934,
+  "BLEU4": 0.02832520223746732,
+  "ROUGE_L": 0.21126136180254484,
+  "CIDEr": 0.23559621578392115,
+  "BERTScore_F1": 0.8712745904922485,
+  "encoder": "biomedclip",
+  "mapper": "transformer",
+  "prefix_len": 10,
+  "epochs": 10,
+  "best_val_loss": 3.3231801952029274,
+  "n_test": 9927,
+  "avg_generated_words": 11.769215271481817,
+  "avg_reference_words": 22.043215472952554
+}

@@ -1,0 +1,107 @@
+{
+ "n_images": 9927,
+ "resamples": 10000,
+ "models": {
+  "cap_prompt": "/kaggle/input/datasets/<kaggle-user>/exp2c-inputs/exp2c_inputs/exp1/cap_prompt/test_predictions.csv",
+  "control": "/kaggle/input/datasets/<kaggle-user>/exp2c-inputs/exp2c_inputs/exp1/control/test_predictions.csv",
+  "img_avg": "/kaggle/input/datasets/<kaggle-user>/exp2c-inputs/exp2c_inputs/exp1/img_avg/test_predictions.csv"
+ },
+ "results": [
+  {
+   "model": "img_avg",
+   "vs": "control",
+   "metric": "BERTScore",
+   "diff": 0.0019016434229596202,
+   "ci95": [
+    0.0009556950401795217,
+    0.002867824055717602
+   ],
+   "p": 0.00019998000199980003,
+   "share_images_better": 0.480205500151103
+  },
+  {
+   "model": "img_avg",
+   "vs": "control",
+   "metric": "ROUGE-1",
+   "diff": -0.001289672010759163,
+   "ci95": [
+    -0.0030748577848350887,
+    0.00048085337247152595
+   ],
+   "p": 0.1603839616038396,
+   "share_images_better": 0.4012289714918908
+  },
+  {
+   "model": "img_avg",
+   "vs": "control",
+   "metric": "CIDEr",
+   "diff": -0.010182673093168698,
+   "ci95": [
+    -0.017306886983031934,
+    -0.0030788015378351284
+   ],
+   "p": 0.0057994200579942,
+   "share_images_better": 0.41482824619723985
+  },
+  {
+   "model": "img_avg",
+   "vs": "control",
+   "metric": "BLEU-1",
+   "diff": 0.0034897948754013253,
+   "ci95": [
+    0.0011266859572571578,
+    0.005890239612224332
+   ],
+   "p": 0.0036996300369963003,
+   "share_images_better": NaN
+  },
+  {
+   "model": "cap_prompt",
+   "vs": "control",
+   "metric": "BERTScore",
+   "diff": 0.008514317168538121,
+   "ci95": [
+    0.007357795423787475,
+    0.009680576441531632
+   ],
+   "p": 9.999000099990002e-05,
+   "share_images_better": 0.5441724589503375
+  },
+  {
+   "model": "cap_prompt",
+   "vs": "control",
+   "metric": "ROUGE-1",
+   "diff": -0.0011945937734197665,
+   "ci95": [
+    -0.0034685873731009126,
+    0.0010529696386169171
+   ],
+   "p": 0.29827017298270175,
+   "share_images_better": 0.4517981263221517
+  },
+  {
+   "model": "cap_prompt",
+   "vs": "control",
+   "metric": "CIDEr",
+   "diff": 0.0009373648248490185,
+   "ci95": [
+    -0.00836495537491417,
+    0.010113958200330685
+   ],
+   "p": 0.8507149285071492,
+   "share_images_better": 0.5067996373526745
+  },
+  {
+   "model": "cap_prompt",
+   "vs": "control",
+   "metric": "BLEU-1",
+   "diff": 0.025251499552781775,
+   "ci95": [
+    0.022477607326179996,
+    0.02803132174686603
+   ],
+   "p": 9.999000099990002e-05,
+   "share_images_better": NaN
+  }
+ ]
+}

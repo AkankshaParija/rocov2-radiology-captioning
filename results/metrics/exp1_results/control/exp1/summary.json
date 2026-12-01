@@ -1,0 +1,17 @@
+{
+  "control": {
+    "ROUGE1_F": 0.25099862415753643,
+    "ROUGE_L_F": 0.21936607220485085,
+    "BLEU1": 0.1438830045869046,
+    "BLEU4": 0.03073881865461102,
+    "CIDEr": 0.2444300061387156,
+    "BERTScore_F1": 0.6183744072914124,
+    "avg_words_generated": 11.563009972801451,
+    "n": 9927,
+    "best_val_loss": 3.294334398910572,
+    "start_val_loss": 3.3231801952029274,
+    "extra_epochs_run": 9,
+    "best_extra_epoch": 6,
+    "total_epochs_incl_B1": 16
+  }
+}

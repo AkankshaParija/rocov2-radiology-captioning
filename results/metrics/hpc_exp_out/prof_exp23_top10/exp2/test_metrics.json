@@ -1,0 +1,46 @@
+{
+  "ROUGE1_F": 0.2563081982748113,
+  "ROUGE_L_F": 0.22325668099748638,
+  "BLEU1": 0.15172078892071017,
+  "BLEU4": 0.031930644134229275,
+  "CIDEr": 0.25252857492923336,
+  "BERTScore_F1": 0.6223803162574768,
+  "avg_words_generated": 11.82512340082603,
+  "n": 9927,
+  "run": "exp2",
+  "losses_xcc_pcc": [
+    0,
+    0
+  ],
+  "lambda_xcc": 0.5,
+  "lambda_pcc": 0.1,
+  "xcc_target": "pred",
+  "best_val_caption_loss": 3.2856155724440717,
+  "start_val_caption_loss": 3.323202882714341,
+  "extra_epochs_run": 9,
+  "best_extra_epoch": 6,
+  "total_epochs_incl_B1": 16,
+  "final_gate": 0.21116726100444794,
+  "retrieval": {
+    "candidate_concept_F1_relevance_weighted": 0.2716609537601471,
+    "candidate_concept_F1_uniform_top20": 0.26595500111579895,
+    "candidate_concept_F1_uniform_top3_visual(Exp1)": 0.27182579040527344,
+    "top1_by_relevance_concept_F1": 0.2759232223033905,
+    "top1_by_visual_similarity_concept_F1": 0.2752237319946289,
+    "best_possible_concept_F1": 0.5302545428276062,
+    "weight_entropy": 1.8633599281311035,
+    "mean_weight_by_visual_rank": [
+      0.2345,
+      0.1684,
+      0.1325,
+      0.1078,
+      0.0877,
+      0.074,
+      0.0619,
+      0.0525,
+      0.0443,
+      0.0364
+    ]
+  },
+  "concept_head": null
+}

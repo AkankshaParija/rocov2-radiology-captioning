@@ -1,0 +1,38 @@
+{
+  "ROUGE1_F": 0.24991875074803055,
+  "ROUGE_L_F": 0.21507698491893001,
+  "BLEU1": 0.16911711142283883,
+  "BLEU4": 0.03379149524308881,
+  "CIDEr": 0.24554837883506106,
+  "BERTScore_F1": 0.6268998980522156,
+  "avg_words_generated": 13.38410395889997,
+  "n": 9927,
+  "best_val_loss": 3.265962943506934,
+  "start_val_loss": 3.265962943506934,
+  "extra_epochs_run": 3,
+  "best_extra_epoch": 0,
+  "final_gates": [
+    0.0,
+    0.0
+  ],
+  "attention": {
+    "attention_on_captions": 1.0,
+    "attention_on_concepts": 0.0,
+    "candidate_concept_F1_attention_weighted": 0.26785705584648883,
+    "candidate_concept_F1_uniform": 0.2678575561785801,
+    "candidate_concept_F1_top1_similarity": 0.27099628458799774,
+    "candidate_concept_F1_best_possible": 0.544075822121965,
+    "attention_by_rank": [
+      0.10003568977117538,
+      0.10000935941934586,
+      0.10000377893447876,
+      0.10000395774841309,
+      0.09999696910381317,
+      0.09999196231365204,
+      0.09999322891235352,
+      0.09999355673789978,
+      0.09998933970928192,
+      0.09998206049203873
+    ]
+  }
+}
